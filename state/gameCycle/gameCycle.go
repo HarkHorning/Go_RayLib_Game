@@ -2,19 +2,19 @@ package gameCycle
 
 import (
 	"fmt"
-	"main/graphic/animation"
+	"main/creatures/player"
 
 	rl "github.com/gen2brain/raylib-go/raylib"
 )
 
 type GameCycle struct {
-	animation *animation.SpriteTester
+	player player.Player
 }
 
 func (s *GameCycle) Enter() {
 	rl.TraceLog(rl.LogInfo, "Entering Gameplay State")
 	fmt.Println("Enter GameCycle")
-	s.animation = animation.NewSpriteTester()
+	s.player = *player.CreatePlayer(rl.Vector2{X: float32(rl.GetScreenWidth() / 2), Y: float32(rl.GetScreenHeight() / 2)})
 }
 
 func (s *GameCycle) Exit() {
@@ -26,10 +26,10 @@ func (s *GameCycle) Update() {
 		fmt.Println("GameCycle")
 		//nextState = &GameCycle{}
 	}
-	s.animation.TickAnimation()
+	s.player.Update()
 }
 
 func (s *GameCycle) Draw() {
 	rl.ClearBackground(rl.Black)
-	s.animation.Animate()
+	s.player.Draw()
 }
